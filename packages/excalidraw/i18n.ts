@@ -7,6 +7,7 @@ import fallbackLangData from "./locales/en.json";
 import percentages from "./locales/percentages.json";
 
 const COMPLETION_THRESHOLD = 85;
+const ALWAYS_INCLUDE_LANGS = new Set(["ar-SA"]);
 
 export interface Language {
   code: string;
@@ -68,8 +69,9 @@ export const languages: Language[] = [
   ]
     .filter(
       (lang) =>
+        ALWAYS_INCLUDE_LANGS.has(lang.code) ||
         (percentages as Record<string, number>)[lang.code] >=
-        COMPLETION_THRESHOLD,
+          COMPLETION_THRESHOLD,
     )
     .sort((left, right) => (left.label > right.label ? 1 : -1)),
 ];

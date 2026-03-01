@@ -84,7 +84,7 @@ export const AppMainMenu: React.FC<{
         onSelect={props.setTheme}
       />
       <MainMenu.ItemCustom>
-        <LanguageList style={{ width: "100%" }} />
+        <LanguageList />
       </MainMenu.ItemCustom>
       <MainMenu.DefaultItems.ChangeCanvasBackground />
     </MainMenu>

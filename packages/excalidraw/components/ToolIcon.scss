@@ -9,6 +9,8 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    transition: background-color 220ms ease, box-shadow 220ms ease,
+      transform 220ms ease;
 
     &__hidden {
       display: none !important;
@@ -43,6 +45,8 @@
     align-items: center;
 
     border-radius: var(--border-radius-lg);
+    transition: background-color 220ms ease, color 220ms ease,
+      box-shadow 220ms ease, transform 220ms ease;
 
     & + .ToolIcon__label {
       margin-inline-start: 0;

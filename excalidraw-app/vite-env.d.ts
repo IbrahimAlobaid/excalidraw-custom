@@ -1,6 +1,13 @@
 /// <reference types="vite-plugin-pwa/vanillajs" />
 /// <reference types="vite-plugin-pwa/info" />
 /// <reference types="vite-plugin-svgr/client" />
+
+// Allow importing .excalidrawlib files as JSON modules (handled by vite.config excalidrawlibPlugin)
+declare module "*.excalidrawlib" {
+  const value: Record<string, unknown>;
+  export default value;
+}
+
 interface ImportMetaEnv {
   // The port to run the dev server
   VITE_APP_PORT: string;

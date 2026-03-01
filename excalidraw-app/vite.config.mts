@@ -1,6 +1,19 @@
 import path from "path";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+
+/**
+ * Treat .excalidrawlib files as JSON modules so they can be imported directly.
+ * These files are valid JSON with a `type: "excalidrawlib"` wrapper.
+ */
+const excalidrawlibPlugin: Plugin = {
+  name: "excalidrawlib-json",
+  transform(code, id) {
+    if (id.endsWith(".excalidrawlib")) {
+      return { code: `export default ${code}`, map: null };
+    }
+  },
+};
 import svgrPlugin from "vite-plugin-svgr";
 import { ViteEjsPlugin } from "vite-plugin-ejs";
 import { VitePWA } from "vite-plugin-pwa";
@@ -114,6 +127,7 @@ export default defineConfig(({ mode }) => {
       assetsInlineLimit: 0,
     },
     plugins: [
+      excalidrawlibPlugin,
       Sitemap({
         hostname: "https://excalidraw.com",
         outDir: "build",

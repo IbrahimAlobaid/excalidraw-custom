@@ -42,6 +42,7 @@ import type { MaybePromise } from "@excalidraw/common/utility-types";
 import { SAVE_TO_LOCAL_STORAGE_TIMEOUT, STORAGE_KEYS } from "../app_constants";
 
 import { FileManager } from "./FileManager";
+import { getDefaultLibraryItems } from "./defaultLibraries";
 import { Locker } from "./Locker";
 import { updateBrowserStateVersion } from "./tabSync";
 
@@ -241,7 +242,25 @@ export class LibraryIndexedDBAdapter {
       LibraryIndexedDBAdapter.store,
     );
 
-    return IDBData || null;
+    if (IDBData != null) {
+      return IDBData;
+    }
+
+    // First-ever load: seed with default bundled libraries (once only)
+    const SEED_FLAG = "excalidraw-default-libraries-seeded";
+    if (!localStorage.getItem(SEED_FLAG)) {
+      const libraryItems = getDefaultLibraryItems();
+      const seedData: LibraryPersistedData = { libraryItems };
+      await set(
+        LibraryIndexedDBAdapter.key,
+        seedData,
+        LibraryIndexedDBAdapter.store,
+      );
+      localStorage.setItem(SEED_FLAG, "1");
+      return seedData;
+    }
+
+    return null;
   }
 
   static save(data: LibraryPersistedData): MaybePromise<void> {

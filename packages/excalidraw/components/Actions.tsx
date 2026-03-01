@@ -52,6 +52,7 @@ import { useTextEditorFocus } from "../hooks/useTextEditorFocus";
 import { actionToggleViewMode } from "../actions/actionToggleViewMode";
 
 import { getToolbarTools } from "./shapes";
+import { AI_TOOLKIT_ITEMS, createAIToolkitElements } from "./AIToolkit";
 
 import "./Actions.scss";
 
@@ -1078,6 +1079,17 @@ export const ShapesSwitcher = ({
 
   const { TTDDialogTriggerTunnel } = useTunnels();
 
+  const insertAIToolkitItem = (item: typeof AI_TOOLKIT_ITEMS[number]) => {
+    app.addElementsFromPasteOrLibrary({
+      elements: createAIToolkitElements({
+        label: t(item.labelKey),
+        appState: app.state,
+      }),
+      files: null,
+      position: "cursor",
+    });
+  };
+
   return (
     <>
       {getToolbarTools(app).map(
@@ -1251,27 +1263,40 @@ export const ShapesSwitcher = ({
               {t("toolBar.lasso")}
             </DropdownMenu.Item>
           )}
-          <div style={{ margin: "6px 0", fontSize: 14, fontWeight: 600 }}>
-            Generate
-          </div>
-          {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
-          <DropdownMenu.Item
-            onSelect={() => app.setOpenDialog({ name: "ttd", tab: "mermaid" })}
-            icon={mermaidLogoIcon}
-            data-testid="toolbar-embeddable"
-          >
-            {t("toolBar.mermaidToExcalidraw")}
-          </DropdownMenu.Item>
-          {app.props.aiEnabled !== false && app.plugins.diagramToCode && (
+          <DropdownMenu.Group title={t("toolBar.generate")}>
+            {app.props.aiEnabled !== false && <TTDDialogTriggerTunnel.Out />}
             <DropdownMenu.Item
-              onSelect={() => app.onMagicframeToolSelect()}
-              icon={MagicIcon}
-              data-testid="toolbar-magicframe"
-              badge={<DropdownMenu.Item.Badge>AI</DropdownMenu.Item.Badge>}
+              onSelect={() =>
+                app.setOpenDialog({ name: "ttd", tab: "mermaid" })
+              }
+              icon={mermaidLogoIcon}
+              data-testid="toolbar-embeddable"
             >
-              {t("toolBar.magicframe")}
+              {t("toolBar.mermaidToExcalidraw")}
             </DropdownMenu.Item>
-          )}
+            {app.props.aiEnabled !== false && app.plugins.diagramToCode && (
+              <DropdownMenu.Item
+                onSelect={() => app.onMagicframeToolSelect()}
+                icon={MagicIcon}
+                data-testid="toolbar-magicframe"
+                badge={<DropdownMenu.Item.Badge>AI</DropdownMenu.Item.Badge>}
+              >
+                {t("toolBar.magicframe")}
+              </DropdownMenu.Item>
+            )}
+          </DropdownMenu.Group>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Group title={t("toolBar.aiToolkit")}>
+            {AI_TOOLKIT_ITEMS.map((item) => (
+              <DropdownMenu.Item
+                key={item.id}
+                onSelect={() => insertAIToolkitItem(item)}
+                icon={item.icon}
+              >
+                {t(item.labelKey)}
+              </DropdownMenu.Item>
+            ))}
+          </DropdownMenu.Group>
         </DropdownMenu.Content>
       </DropdownMenu>
     </>

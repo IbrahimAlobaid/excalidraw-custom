@@ -446,6 +446,8 @@ body.excalidraw-cursor-resize * {
     background-image: var(--dropdown-icon);
     background-repeat: no-repeat;
     background-position: right 0.7rem top 50%, 0 0;
+    transition: background-color 220ms ease, border-color 220ms ease,
+      box-shadow 220ms ease, color 220ms ease;
 
     :root[dir="rtl"] & {
       background-position: left 0.7rem top 50%, 0 0;

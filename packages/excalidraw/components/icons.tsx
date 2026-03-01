@@ -935,6 +935,118 @@ export const usersIcon = createIcon(
   tablerIconProps,
 );
 
+export const NeuralNetworkIcon = createIcon(
+  <g strokeWidth="1.5">
+    <circle cx="6" cy="6" r="2" />
+    <circle cx="18" cy="6" r="2" />
+    <circle cx="12" cy="18" r="2" />
+    <path d="M8 7h8" />
+    <path d="M7 8l4 8" />
+    <path d="M17 8l-4 8" />
+  </g>,
+  tablerIconProps,
+);
+
+export const DatabaseIcon = createIcon(
+  <g strokeWidth="1.5">
+    <ellipse cx="12" cy="5" rx="6.5" ry="2.5" />
+    <path d="M5.5 5v9c0 1.4 3 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5" />
+    <path d="M5.5 9c0 1.4 3 2.5 6.5 2.5s6.5-1.1 6.5-2.5" />
+  </g>,
+  tablerIconProps,
+);
+
+export const ApiIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path d="M8 8l-4 4l4 4" />
+    <path d="M16 8l4 4l-4 4" />
+    <path d="M10 6l4 12" />
+  </g>,
+  tablerIconProps,
+);
+
+export const MicroservicesIcon = createIcon(
+  <g strokeWidth="1.5">
+    <rect x="10" y="10" width="4" height="4" rx="1" />
+    <rect x="3" y="3" width="4" height="4" rx="1" />
+    <rect x="17" y="3" width="4" height="4" rx="1" />
+    <rect x="3" y="17" width="4" height="4" rx="1" />
+    <rect x="17" y="17" width="4" height="4" rx="1" />
+    <path d="M7 7l3 3" />
+    <path d="M17 7l-3 3" />
+    <path d="M7 17l3-3" />
+    <path d="M17 17l-3-3" />
+  </g>,
+  tablerIconProps,
+);
+
+export const GpuComputeIcon = createIcon(
+  <g strokeWidth="1.5">
+    <rect x="7" y="7" width="10" height="10" rx="2" />
+    <rect x="10" y="10" width="4" height="4" rx="1" />
+    <path d="M4 9h2" />
+    <path d="M4 12h2" />
+    <path d="M4 15h2" />
+    <path d="M18 9h2" />
+    <path d="M18 12h2" />
+    <path d="M18 15h2" />
+    <path d="M9 4v2" />
+    <path d="M12 4v2" />
+    <path d="M15 4v2" />
+    <path d="M9 18v2" />
+    <path d="M12 18v2" />
+    <path d="M15 18v2" />
+  </g>,
+  tablerIconProps,
+);
+
+export const DataPipelineIcon = createIcon(
+  <g strokeWidth="1.5">
+    <circle cx="5" cy="12" r="2" />
+    <circle cx="12" cy="12" r="2" />
+    <circle cx="19" cy="12" r="2" />
+    <path d="M7 12h3" />
+    <path d="M14 12h3" />
+  </g>,
+  tablerIconProps,
+);
+
+export const ModelTrainingIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path d="M4 16l5-5 4 4 7-7" />
+    <circle cx="9" cy="11" r="1.5" />
+    <circle cx="13" cy="15" r="1.5" />
+    <circle cx="20" cy="8" r="1.5" />
+  </g>,
+  tablerIconProps,
+);
+
+export const DeploymentIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path d="M6 15h10a4 4 0 0 0 0-8 5 5 0 0 0-9.8-1.5A3.5 3.5 0 0 0 6 15z" />
+    <path d="M12 10v6" />
+    <path d="M9.5 12.5L12 10l2.5 2.5" />
+  </g>,
+  tablerIconProps,
+);
+
+export const MonitoringIcon = createIcon(
+  <g strokeWidth="1.5">
+    <rect x="4" y="5" width="16" height="10" rx="2" />
+    <path d="M8 19h8" />
+    <path d="M12 15v4" />
+    <path d="M6 10h3l2-2 3 4 2-3h2" />
+  </g>,
+  tablerIconProps,
+);
+
+export const SecurityIcon = createIcon(
+  <g strokeWidth="1.5">
+    <path d="M12 3l7 3v5c0 4-2.5 7-7 9-4.5-2-7-5-7-9V6l7-3z" />
+  </g>,
+  tablerIconProps,
+);
+
 // not mirrored because it's inspired by a playback control, which is always RTL
 export const start = createIcon(
   "M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm115.7 272l-176 101c-15.8 8.8-35.7-2.5-35.7-21V152c0-18.4 19.8-29.8 35.7-21l176 107c16.4 9.2 16.4 32.9 0 42z",
